@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Quilichao Conecta · Movilidad Inteligente</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* ── Paleta nueva basada en el logo (azul + verde + amarillo + naranja) ── */
+      --blue: #1565C0;
+      /* azul principal del logo */
+      --blue2: #1E88E5;
+      /* azul medio */
+      --blue3: #BBDEFB;
+      /* azul claro */
+      --blue50: #E3F2FD;
+      /* fondo azul muy claro */
+
+      --green: #2E7D32;
+      /* verde del logo */
+      --green2: #43A047;
+      /* verde medio */
+      --green3: #A5D6A7;
+      /* verde claro */
+      --green50: #E8F5E9;
+      /* fondo verde muy claro */
+
+      --gold: #F9A825;
+      /* amarillo/dorado del logo */
+      --gold2: #FFD54F;
+      /* amarillo claro */
+      --gold50: #FFF9C4;
+      /* fondo amarillo muy claro */
+
+      --orange: #E65100;
+      /* naranja del logo */
+      --orange2: #FF8F00;
+      /* naranja medio */
+      --orange50: #FFF3E0;
+      /* fondo naranja muy claro */
+
+      --gray0: #FFFFFF;
+      --gray50: #F8F9FA;
+      --gray100: #F1F0E9;
+      --gray300: #D3D1C7;
+      --gray500: #888780;
+      --gray700: #444441;
+      --gray900: #1A1A18;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--gray100);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    /* ── APP SHELL ─────────────────────────────── */
+    .app {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: var(--gray50);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* ── HEADER ──────────────────────────────────── */
+    .header {
+      background: linear-gradient(145deg, #1565C0 0%, #1976D2 60%, #0D47A1 100%);
+      padding: 48px 20px 18px;
+      flex-shrink: 0;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .logo-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .logo-text h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.4px;
+    }
+
+    .logo-text p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+      margin-top: 1px;
+    }
+
+    .live-pill {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      padding: 4px 10px;
+    }
+
+    .live-pill span {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FFD54F;
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.25
+      }
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+    }
+
+    .search-bar span {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* ── BOTTOM NAV ─────────────────────────────── */
+    .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      z-index: 10;
+      display: flex;
+      background: var(--gray0);
+      border-top: 1px solid var(--gray300);
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+
+    .nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 10px 4px 8px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--gray500);
+      font-size: 10px;
+      transition: color .2s;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nav-btn.active {
+      color: var(--blue);
+    }
+
+    .nav-btn.active svg path,
+    .nav-btn.active svg circle,
+    .nav-btn.active svg rect {
+      stroke: var(--blue);
+    }
+
+    /* ── CONTENT ─────────────────────────────────── */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .section {
+      display: none;
+      padding: 14px;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    /* ── SECTION LABEL ─────────────────────────── */
+    .sec-label {
+      font-size: 12px;
+      color: var(--gray500);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .sec-label a {
+      color: var(--blue);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    /* ── CARDS ───────────────────────────────────── */
+    .card {
+      background: var(--gray0);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gray300);
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-pad {
+      padding: 14px;
+    }
+
+    /* ── RUTA CARD ──────────────────────────────── */
+    .ruta-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ruta-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ruta-badge svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .ruta-info h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray900);
+    }
+
+    .ruta-info p {
+      font-size: 11px;
+      color: var(--gray500);
+      margin-top: 2px;
+    }
+
+    .ruta-eta {
+      margin-left: auto;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .eta-time {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .eta-label {
+      font-size: 10px;
+      color: var(--gray500);
+    }
+
+    .progreso-wrap {
+      padding: 0 14px 4px;
+    }
+
+    .progreso-track {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gray100);
+      overflow: hidden;
+    }
+
+    .progreso-fill {
+      height: 100%;
+      border-radius: 2px;
+      animation: prog 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes prog {
+      from {
+        width: 38%
+      }
+
+      to {
+        width: 70%
+      }
+    }
+
+    .ruta-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 14px 12px;
+      font-size: 11px;
+      color: var(--gray500);
+    }
+
+    .ruta-footer strong {
+      color: var(--blue);
+    }
+
+    /* paradas toggle */
+    .paradas-wrap {
+      border-top: 1px solid var(--gray100);
+      padding: 12px 14px;
+      display: none;
+    }
+
+    .paradas-wrap.open {
+      display: block;
+    }
+
+    .paradas-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray500);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .parada-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 13px;
+      color: var(--gray700);
+    }
+
+    .parada-dot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 14px;
+    }
+
+    .pdot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pline {
+      width: 2px;
+      height: 16px;
+      background: var(--gray300);
+      margin: 2px 0;
+    }
+
+    .parada-row:last-child .pline {
+      display: none;
+    }
+
+    .p-tiempo {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* ── MAPA ─────────────────────────────────── */
+    .mapa-svg-wrap {
+      background: var(--gray0);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gray300);
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mapa-svg-wrap svg {
+      width: 100%;
+      display: block;
+    }
+
+    .chips-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray700);
+      margin-bottom: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--blue50);
+      color: #0D47A1;
+      border: 1px solid var(--blue3);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .chip:hover {
+      background: var(--blue3);
+    }
+
+    /* ── HORARIOS ─────────────────────────────── */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .filter-btn {
+      white-space: nowrap;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      border: 1px solid var(--gray300);
+      background: var(--gray0);
+      color: var(--gray700);
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .filter-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .horario-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .horario-table thead tr {
+      background: var(--blue50);
+    }
+
+    .horario-table th {
+      padding: 9px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0D47A1;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    .horario-table td {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--gray700);
+    }
+
+    .horario-table tr+tr td {
+      border-top: 1px solid var(--gray100);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .badge-ok {
+      background: var(--green50);
+      color: var(--green);
+    }
+
+    .badge-warn {
+      background: var(--orange50);
+      color: var(--orange);
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .info-row.green {
+      background: var(--green50);
+      color: var(--green);
+    }
+
+    .info-row.amber {
+      background: var(--gold50);
+      color: #F57F17;
+    }
+
+    .info-row strong {
+      font-size: 15px;
+    }
+
+    /* ── ALERTAS ──────────────────────────────── */
+    .alerta-card {
+      background: var(--gray0);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gray300);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alerta-top {
+      display: flex;
+      gap: 10px;
+    }
+
+    .alerta-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .alerta-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .alerta-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray900);
+    }
+
+    .alerta-desc {
+      font-size: 12px;
+      color: var(--gray500);
+      margin-top: 3px;
+      line-height: 1.55;
+    }
+
+    .alerta-meta {
+      font-size: 11px;
+      color: var(--gray500);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--gray100);
+    }
+
+    /* ── STAT CARDS ─────────────────────────── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--gray0);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gray300);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--gray500);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--gray500);
+      margin-top: 2px;
+    }
+
+    /* scroll */
+    .content::-webkit-scrollbar {
+      width: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo-row">
+        <img
+          src="data:image/png;base64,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"
+          alt="Quilichao Conecta" class="logo-img" />
+        <div class="logo-text">
+          <h1>Quilichao Conecta</h1>
+          <p>Movilidad inteligente · Norte del Cauca</p>
+        </div>
+        <div class="live-pill">
+          <div class="live-dot"></div>
+          <span>En vivo</span>
+        </div>
+      </div>
+      <div class="search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="8" stroke="rgba(255,255,255,0.7)" stroke-width="2" />
+          <path d="M21 21l-4.35-4.35" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>¿A dónde vas hoy?</span>
+      </div>
+    </div>
+
+    <!-- CONTENT SECTIONS -->
+    <div class="content">
+
+      <!-- ══════ RUTAS ══════ -->
+      <div id="sec-rutas" class="section active">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">Rutas activas</div>
+            <div class="stat-value">12</div>
+            <div class="stat-sub">Hoy en operación</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Próximo bus</div>
+            <div class="stat-value" style="color:var(--green);">8 min</div>
+            <div class="stat-sub">→ Cali · Transquilichao</div>
+          </div>
+        </div>
+
+        <div class="sec-label">
+          <span>Próximas salidas desde la Terminal</span>
+          <a href="#">Ver todas</a>
+        </div>
+
+        <!-- Ruta Cali -->
+        <div class="card">
+          <div class="ruta-header" onclick="toggleParadas(this)">
+            <div class="ruta-badge" style="background:var(--blue50);">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="10" width="20" height="9" rx="2" stroke="#1565C0" stroke-width="1.8" />
+                <path d="M6 10V7a6 6 0 0112 0v3" stroke="#1565C0" stroke-width="1.8" />
+                <circle cx="7.5" cy="16" r="1.5" fill="#1565C0" />
+                <circle cx="16.5" cy="16" r="1.5" fill="#1565C0" />
+                <path d="M2 13h20" stroke="#1565C0" stroke-width="1.2" opacity=".4" />
+              </svg>
+            </div>
+            <div class="ruta-info">
+              <h3>Quilichao → Cali</h3>
+              <p>Transquilichao · vía Panamericana</p>
+            </div>
+            <div class="ruta-eta">
+              <div class="eta-time" style="color:var(--blue);">8 min</div>
+              <div class="eta-label">próximo bus</div>
+            </div>
+          </div>
+          <div class="progreso-wrap">
+            <div class="progreso-track">
+              <div class="progreso-fill" style="background:var(--blue2);"></div>
+            </div>
+          </div>
+          <div class="ruta-footer">
+            <span>Frecuencia: cada 15 min</span>
+            <span><strong>$6.800</strong> · 1h 20 min</span>
+          </div>
+          <div class="paradas-wrap">
+            <div class="paradas-title">Paradas en recorrido</div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--blue); box-shadow:0 0 0 3px var(--blue50);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>Terminal Quilichao <b>(origen)</b></span>
+              <span class="p-tiempo" style="color:var(--blue);">Ahora</span>
+            </div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--blue2);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>La Samaria</span>
+              <span class="p-tiempo" style="color:var(--blue);">+5 min</span>
+            </div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--gray300);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>El Rosario</span>
+              <span class="p-tiempo" style="color:var(--gray500);">+12 min</span>
+            </div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--gray300);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>Salida a Cali (variante)</span>
+              <span class="p-tiempo" style="color:var(--gray500);">+18 min</span>
+            </div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--gray300);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>Jamundí</span>
+              <span class="p-tiempo" style="color:var(--gray500);">+55 min</span>
+            </div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--gold);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>Terminal Cali <b>(destino)</b></span>
+              <span class="p-tiempo" style="color:#F57F17;">+80 min</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ruta Puerto Tejada -->
+        <div class="card">
+          <div class="ruta-header" onclick="toggleParadas(this)">
+            <div class="ruta-badge" style="background:var(--green50);">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="10" width="20" height="9" rx="2" stroke="#2E7D32" stroke-width="1.8" />
+                <path d="M6 10V7a6 6 0 0112 0v3" stroke="#2E7D32" stroke-width="1.8" />
+                <circle cx="7.5" cy="16" r="1.5" fill="#2E7D32" />
+                <circle cx="16.5" cy="16" r="1.5" fill="#2E7D32" />
+                <path d="M2 13h20" stroke="#2E7D32" stroke-width="1.2" opacity=".4" />
+              </svg>
+            </div>
+            <div class="ruta-info">
+              <h3>Quilichao → Puerto Tejada</h3>
+              <p>Transyumbo · vía Caloto</p>
+            </div>
+            <div class="ruta-eta">
+              <div class="eta-time" style="color:var(--green);">22 min</div>
+              <div class="eta-label">próximo bus</div>
+            </div>
+          </div>
+          <div class="ruta-footer">
+            <span>Frecuencia: cada 30 min</span>
+            <span><strong>$3.500</strong> · 50 min</span>
+          </div>
+          <div class="paradas-wrap">
+            <div class="paradas-title">Paradas en recorrido</div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--green); box-shadow:0 0 0 3px var(--green50);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>Terminal Quilichao <b>(origen)</b></span>
+              <span class="p-tiempo" style="color:var(--green);">Ahora</span>
+            </div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--green2);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>Caloto (desvío)</span>
+              <span class="p-tiempo" style="color:var(--green);">+15 min</span>
+            </div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--gray300);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>Villa Rica</span>
+              <span class="p-tiempo" style="color:var(--gray500);">+32 min</span>
+            </div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--gold);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>Puerto Tejada central <b>(destino)</b></span>
+              <span class="p-tiempo" style="color:#F57F17;">+48 min</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ruta Popayán -->
+        <div class="card">
+          <div class="ruta-header" onclick="toggleParadas(this)">
+            <div class="ruta-badge" style="background:var(--orange50);">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="10" width="20" height="9" rx="2" stroke="#E65100" stroke-width="1.8" />
+                <path d="M6 10V7a6 6 0 0112 0v3" stroke="#E65100" stroke-width="1.8" />
+                <circle cx="7.5" cy="16" r="1.5" fill="#E65100" />
+                <circle cx="16.5" cy="16" r="1.5" fill="#E65100" />
+                <path d="M2 13h20" stroke="#E65100" stroke-width="1.2" opacity=".4" />
+              </svg>
+            </div>
+            <div class="ruta-info">
+              <h3>Quilichao → Popayán</h3>
+              <p>Supertaxis del Cauca · expreso</p>
+            </div>
+            <div class="ruta-eta">
+              <div class="eta-time" style="color:var(--orange);">34 min</div>
+              <div class="eta-label">próximo bus</div>
+            </div>
+          </div>
+          <div class="ruta-footer">
+            <span>Frecuencia: cada 90 min</span>
+            <span><strong>$14.000</strong> · 1h 50 min</span>
+          </div>
+          <div class="paradas-wrap">
+            <div class="paradas-title">Paradas en recorrido</div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--orange); box-shadow:0 0 0 3px var(--orange50);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>Terminal Quilichao <b>(origen)</b></span>
+              <span class="p-tiempo" style="color:var(--orange);">Ahora</span>
+            </div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--orange2);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>Miranda</span>
+              <span class="p-tiempo" style="color:var(--orange);">+25 min</span>
+            </div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--gray300);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>Piendamó</span>
+              <span class="p-tiempo" style="color:var(--gray500);">+70 min</span>
+            </div>
+            <div class="parada-row">
+              <div class="parada-dot-wrap">
+                <div class="pdot" style="background:var(--gold);"></div>
+                <div class="pline"></div>
+              </div>
+              <span>Popayán terminal <b>(destino)</b></span>
+              <span class="p-tiempo" style="color:#F57F17;">+110 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════ MAPA ══════ -->
+      <div id="sec-mapa" class="section">
+        <div class="mapa-svg-wrap">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#E3F2FD" />
+            <ellipse cx="60" cy="280" rx="80" ry="30" fill="#BBDEFB" opacity=".5" />
+            <ellipse cx="350" cy="50" rx="60" ry="25" fill="#BBDEFB" opacity=".4" />
+
+            <!-- Panamericana Quilichao→Cali -->
+            <path d="M60 250 Q160 210 198 148 Q226 88 340 44" stroke="white" stroke-width="9" fill="none"
+              stroke-linecap="round" />
+            <path d="M60 250 Q160 210 198 148 Q226 88 340 44" stroke="#1565C0" stroke-width="4" fill="none"
+              stroke-linecap="round" stroke-dasharray="12 7" />
+
+            <!-- Ruta Puerto Tejada -->
+            <path d="M198 148 Q255 165 300 210 Q328 238 350 270" stroke="white" stroke-width="7" fill="none" />
+            <path d="M198 148 Q255 165 300 210 Q328 238 350 270" stroke="#2E7D32" stroke-width="3" fill="none"
+              stroke-dasharray="10 6" />
+
+            <!-- Ruta Popayán -->
+            <path d="M198 148 Q165 185 148 228 Q128 258 78 278" stroke="white" stroke-width="7" fill="none" />
+            <path d="M198 148 Q165 185 148 228 Q128 258 78 278" stroke="#E65100" stroke-width="3" fill="none"
+              stroke-dasharray="10 6" />
+
+            <!-- Parada La Samaria -->
+            <circle cx="222" cy="115" r="8" fill="white" stroke="#1565C0" stroke-width="2" />
+            <circle cx="222" cy="115" r="3.5" fill="#1565C0" />
+            <rect x="234" y="107" width="72" height="16" rx="4" fill="white" opacity=".88" />
+            <text x="270" y="119" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9"
+              fill="#0D47A1">La Samaria</text>
+
+            <!-- Parada El Rosario -->
+            <circle cx="248" cy="88" r="8" fill="white" stroke="#1565C0" stroke-width="2" />
+            <circle cx="248" cy="88" r="3.5" fill="#1565C0" />
+            <rect x="258" y="80" width="68" height="16" rx="4" fill="white" opacity=".88" />
+            <text x="292" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#0D47A1">El
+              Rosario</text>
+
+            <!-- TERMINAL -->
+            <circle cx="198" cy="148" r="18" fill="#1565C0" />
+            <circle cx="198" cy="148" r="13" fill="white" />
+            <circle cx="198" cy="148" r="6" fill="#1565C0" />
+            <rect x="136" y="104" width="124" height="22" rx="5" fill="white" opacity=".95" />
+            <text x="198" y="119" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10"
+              font-weight="600" fill="#1565C0">Terminal Quilichao</text>
+
+            <!-- Labels destinos -->
+            <circle cx="320" cy="54" r="8" fill="white" stroke="#BBDEFB" stroke-width="2" />
+            <rect x="330" y="46" width="55" height="16" rx="4" fill="white" opacity=".85" />
+            <text x="357" y="58" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#1565C0">→
+              Cali</text>
+
+            <circle cx="347" cy="268" r="8" fill="white" stroke="#A5D6A7" stroke-width="2" />
+            <rect x="276" y="272" width="88" height="16" rx="4" fill="white" opacity=".85" />
+            <text x="320" y="284" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#2E7D32">→
+              Pto. Tejada</text>
+
+            <circle cx="80" cy="276" r="8" fill="white" stroke="#FFCCBC" stroke-width="2" />
+            <rect x="88" y="268" width="72" height="16" rx="4" fill="white" opacity=".85" />
+            <text x="124" y="280" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#E65100">→
+              Popayán</text>
+
+            <!-- Leyenda -->
+            <rect x="8" y="8" width="150" height="76" rx="7" fill="white" opacity=".92" />
+            <line x1="16" y1="24" x2="34" y2="24" stroke="#1565C0" stroke-width="3" stroke-dasharray="6 4" />
+            <text x="38" y="28" font-family="system-ui,sans-serif" font-size="9" fill="#0D47A1">→ Cali
+              (Panamericana)</text>
+            <line x1="16" y1="40" x2="34" y2="40" stroke="#2E7D32" stroke-width="3" stroke-dasharray="6 4" />
+            <text x="38" y="44" font-family="system-ui,sans-serif" font-size="9" fill="#2E7D32">→ Puerto Tejada</text>
+            <line x1="16" y1="56" x2="34" y2="56" stroke="#E65100" stroke-width="3" stroke-dasharray="6 4" />
+            <text x="38" y="60" font-family="system-ui,sans-serif" font-size="9" fill="#E65100">→ Popayán</text>
+            <circle cx="18" cy="72" r="5" fill="white" stroke="#1565C0" stroke-width="1.5" />
+            <text x="26" y="76" font-family="system-ui,sans-serif" font-size="9" fill="#444441">Parada oficial</text>
+          </svg>
+        </div>
+        <div class="chips-label">Paradas cercanas a ti</div>
+        <div class="chip-row">
+          <div class="chip">Terminal Principal</div>
+          <div class="chip">La Samaria</div>
+          <div class="chip">El Rosario</div>
+          <div class="chip">Variante · salida Cali</div>
+          <div class="chip">Barrio Los Alpes</div>
+          <div class="chip">Hospital Lorencita</div>
+        </div>
+      </div>
+
+      <!-- ══════ HORARIOS ══════ -->
+      <div id="sec-horarios" class="section">
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterEmpresa(this,'transquilichao')">Transquilichao</button>
+          <button class="filter-btn" onclick="filterEmpresa(this,'transyumbo')">Transyumbo</button>
+          <button class="filter-btn" onclick="filterEmpresa(this,'supertaxis')">Supertaxis</button>
+        </div>
+        <div class="card">
+          <table class="horario-table">
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Destino</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="horarios-body"></tbody>
+          </table>
+        </div>
+        <div class="info-row green">
+          <span>Tarifa Quilichao → Cali</span>
+          <strong>$6.800</strong>
+        </div>
+        <div class="info-row amber">
+          <span id="empresa-tel-label">Tel. Transquilichao</span>
+          <strong id="empresa-tel">318 512 xxxx</strong>
+        </div>
+      </div>
+
+      <!-- ══════ ALERTAS ══════ -->
+      <div id="sec-alertas" class="section">
+        <div class="sec-label" style="margin-bottom:12px;">
+          <span>Avisos de servicio · hoy</span>
+          <span style="color:var(--orange);">3 activas</span>
+        </div>
+
+        <div class="alerta-card">
+          <div class="alerta-top">
+            <div class="alerta-icon" style="background:var(--orange50);">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+                  stroke="#E65100" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="alerta-title">Trancón en variante norte</div>
+              <div class="alerta-desc">Demoras de 20–30 min hacia Cali por obras en la salida. Se recomienda salir por
+                la vía alterna El Rosario.</div>
+            </div>
+          </div>
+          <div class="alerta-meta">Hoy · 7:45 am · Reportado por Transquilichao</div>
+        </div>
+
+        <div class="alerta-card">
+          <div class="alerta-top">
+            <div class="alerta-icon" style="background:var(--blue50);">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M9 12l2 2 4-4" stroke="#1565C0" stroke-width="2" stroke-linecap="round" />
+                <circle cx="12" cy="12" r="9" stroke="#1565C0" stroke-width="2" />
+              </svg>
+            </div>
+            <div>
+              <div class="alerta-title">Horario especial festivos</div>
+              <div class="alerta-desc">Durante puentes festivos, todos los servicios operan con frecuencia reducida.
+                Última salida a Cali: 8:00 pm.</div>
+            </div>
+          </div>
+          <div class="alerta-meta">Vigente en cada puente festivo · Permanente</div>
+        </div>
+
+        <div class="alerta-card">
+          <div class="alerta-top">
+            <div class="alerta-icon" style="background:var(--green50);">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="#2E7D32" stroke-width="2" />
+                <path d="M12 8v4l3 3" stroke="#2E7D32" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="alerta-title">Nuevo horario nocturno</div>
+              <div class="alerta-desc">Transyumbo habilitó salidas a Puerto Tejada hasta las 9:30 pm desde la Terminal,
+                todos los días.</div>
+            </div>
+          </div>
+          <div class="alerta-meta">Desde el 1 de agosto · Servicio permanente</div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="switchTab('rutas',this)">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="10" width="20" height="9" rx="2" stroke="currentColor" stroke-width="1.8" />
+          <path d="M6 10V7a6 6 0 0112 0v3" stroke="currentColor" stroke-width="1.8" />
+          <circle cx="7.5" cy="16" r="1.5" fill="currentColor" />
+          <circle cx="16.5" cy="16" r="1.5" fill="currentColor" />
+        </svg>
+        Rutas
+      </button>
+      <button class="nav-btn" onclick="switchTab('mapa',this)">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 9m0 8V9m0 0L9 7"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Mapa
+      </button>
+      <button class="nav-btn" onclick="switchTab('horarios',this)">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.8" />
+          <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" />
+        </svg>
+        Horarios
+      </button>
+      <button class="nav-btn" onclick="switchTab('alertas',this)">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Alertas
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function switchTab(name, btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('sec-' + name).classList.add('active');
+    }
+
+    function toggleParadas(header) {
+      const wrap = header.closest('.card').querySelector('.paradas-wrap');
+      if (wrap) wrap.classList.toggle('open');
+    }
+
+    const horariosData = {
+      transquilichao: {
+        tel: '318 512 xxxx',
+        rows: [
+          { hora: '04:30', dest: 'Cali', estado: 'A tiempo' }, { hora: '05:00', dest: 'Cali', estado: 'A tiempo' },
+          { hora: '05:30', dest: 'Cali', estado: 'Demorado' }, { hora: '06:00', dest: 'Cali', estado: 'A tiempo' },
+          { hora: '06:30', dest: 'Cali', estado: 'A tiempo' }, { hora: '07:00', dest: 'Cali', estado: 'A tiempo' },
+          { hora: '07:30', dest: 'Cali', estado: 'A tiempo' }, { hora: '08:00', dest: 'Cali', estado: 'A tiempo' },
+        ]
+      },
+      transyumbo: {
+        tel: '310 890 xxxx',
+        rows: [
+          { hora: '05:00', dest: 'Pto. Tejada', estado: 'A tiempo' }, { hora: '06:15', dest: 'Pto. Tejada', estado: 'A tiempo' },
+          { hora: '07:30', dest: 'Pto. Tejada', estado: 'Demorado' }, { hora: '08:45', dest: 'Pto. Tejada', estado: 'A tiempo' },
+          { hora: '10:00', dest: 'Pto. Tejada', estado: 'A tiempo' }, { hora: '11:15', dest: 'Pto. Tejada', estado: 'A tiempo' },
+        ]
+      },
+      supertaxis: {
+        tel: '315 764 xxxx',
+        rows: [
+          { hora: '05:30', dest: 'Popayán', estado: 'A tiempo' }, { hora: '07:00', dest: 'Popayán', estado: 'A tiempo' },
+          { hora: '08:30', dest: 'Popayán', estado: 'A tiempo' }, { hora: '10:00', dest: 'Popayán', estado: 'Demorado' },
+          { hora: '11:30', dest: 'Popayán', estado: 'A tiempo' }, { hora: '13:00', dest: 'Popayán', estado: 'A tiempo' },
+        ]
+      }
+    };
+
+    function filterEmpresa(btn, key) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderHorarios(key);
+    }
+
+    function renderHorarios(key) {
+      const data = horariosData[key];
+      const body = document.getElementById('horarios-body');
+      body.innerHTML = data.rows.map(r => `
+      <tr>
+        <td style="font-weight:600;">${r.hora}</td>
+        <td>${r.dest}</td>
+        <td><span class="badge ${r.estado === 'A tiempo' ? 'badge-ok' : 'badge-warn'}">${r.estado}</span></td>
+      </tr>
+    `).join('');
+      const names = { transquilichao: 'Transquilichao', transyumbo: 'Transyumbo', supertaxis: 'Supertaxis del Cauca' };
+      document.getElementById('empresa-tel-label').textContent = 'Tel. ' + names[key];
+      document.getElementById('empresa-tel').textContent = data.tel;
+    }
+
+    renderHorarios('transquilichao');
+  </script>
+</body>
+
+</html>
